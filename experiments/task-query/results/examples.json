@@ -1,0 +1,1131 @@
+{
+  "before": {
+    "input": {
+      "revision": 1,
+      "needs": [
+        {
+          "id": "R1",
+          "revision": 1,
+          "state": "active"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "revision": 1,
+          "state": "satisfied"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "parent": null,
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "blocked-high",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 100,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "prerequisite",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 10,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 5,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 90,
+          "phase": "paused",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "completed",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": 1,
+          "currentExecution": null
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "cancelled",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        }
+      ],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    },
+    "output": {
+      "snapshotRevision": 1,
+      "policy": "task-query-experiment-v1",
+      "rows": [
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "running",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "priority": 10,
+          "phase": "open",
+          "group": "ready",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": [
+            {
+              "id": "P1",
+              "status": "pending-review",
+              "basisStale": false
+            }
+          ]
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "priority": 5,
+          "phase": "open",
+          "group": "ready",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "attention",
+          "issues": [
+            {
+              "code": "execution-outcome-unknown",
+              "subject": "unknown"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "priority": 100,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "dependency-not-current",
+              "subject": "prerequisite",
+              "cause": "not-completed"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "dependency-not-current",
+              "subject": "blocked-high",
+              "cause": "not-completed"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "priority": 90,
+          "phase": "paused",
+          "group": "paused",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "completed",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": true,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "cancelled",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        }
+      ],
+      "readyIds": ["ready-query", "prerequisite"],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    }
+  },
+  "prerequisiteCompleted": {
+    "input": {
+      "revision": 2,
+      "needs": [
+        {
+          "id": "R1",
+          "revision": 1,
+          "state": "active"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "revision": 1,
+          "state": "satisfied"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "parent": null,
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "blocked-high",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 100,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "prerequisite",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 10,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 5,
+          "phase": "completed",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": 1,
+          "currentExecution": null
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 90,
+          "phase": "paused",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "completed",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": 1,
+          "currentExecution": null
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "cancelled",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        }
+      ],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    },
+    "output": {
+      "snapshotRevision": 2,
+      "policy": "task-query-experiment-v1",
+      "rows": [
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "running",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "priority": 100,
+          "phase": "open",
+          "group": "ready",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "priority": 10,
+          "phase": "open",
+          "group": "ready",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": [
+            {
+              "id": "P1",
+              "status": "pending-review",
+              "basisStale": false
+            }
+          ]
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "attention",
+          "issues": [
+            {
+              "code": "execution-outcome-unknown",
+              "subject": "unknown"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "dependency-not-current",
+              "subject": "blocked-high",
+              "cause": "not-completed"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "priority": 90,
+          "phase": "paused",
+          "group": "paused",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "priority": 5,
+          "phase": "completed",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": true,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "completed",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": true,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "cancelled",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        }
+      ],
+      "readyIds": ["blocked-high", "ready-query"],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    }
+  },
+  "conditionRevised": {
+    "input": {
+      "revision": 3,
+      "needs": [
+        {
+          "id": "R1",
+          "revision": 1,
+          "state": "active"
+        }
+      ],
+      "conditions": [
+        {
+          "id": "C1",
+          "revision": 2,
+          "state": "satisfied"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "parent": null,
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "blocked-high",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 100,
+          "phase": "open",
+          "dependencies": [
+            {
+              "id": "prerequisite",
+              "revision": 1
+            }
+          ],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 10,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [
+            {
+              "id": "C1",
+              "revision": 1
+            }
+          ],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 5,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "open",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          }
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 90,
+          "phase": "paused",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 1,
+          "phase": "completed",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": 1,
+          "currentExecution": null
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "parent": "root",
+          "need": {
+            "id": "R1",
+            "revision": 1
+          },
+          "priority": 0,
+          "phase": "cancelled",
+          "dependencies": [],
+          "conditions": [],
+          "acceptedDefinitionRevision": null,
+          "currentExecution": null
+        }
+      ],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    },
+    "output": {
+      "snapshotRevision": 3,
+      "policy": "task-query-experiment-v1",
+      "rows": [
+        {
+          "id": "running",
+          "title": "running",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "running",
+          "issues": [
+            {
+              "code": "condition-revised",
+              "subject": "C1"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX1",
+            "actor": "agent-a",
+            "state": "running",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "prerequisite",
+          "title": "prerequisite",
+          "definitionRevision": 1,
+          "priority": 5,
+          "phase": "open",
+          "group": "ready",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "unknown",
+          "title": "unknown",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "open",
+          "group": "attention",
+          "issues": [
+            {
+              "code": "execution-outcome-unknown",
+              "subject": "unknown"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": {
+            "id": "EX2",
+            "actor": "agent-b",
+            "state": "unknown",
+            "inputDefinitionRevision": 1
+          },
+          "proposals": []
+        },
+        {
+          "id": "blocked-high",
+          "title": "blocked-high",
+          "definitionRevision": 1,
+          "priority": 100,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "dependency-not-current",
+              "subject": "prerequisite",
+              "cause": "not-completed"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "ready-query",
+          "title": "ready-query",
+          "definitionRevision": 1,
+          "priority": 10,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "condition-revised",
+              "subject": "C1"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": [
+            {
+              "id": "P1",
+              "status": "pending-review",
+              "basisStale": false
+            }
+          ]
+        },
+        {
+          "id": "root",
+          "title": "root",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "open",
+          "group": "blocked",
+          "issues": [
+            {
+              "code": "dependency-not-current",
+              "subject": "blocked-high",
+              "cause": "not-completed"
+            }
+          ],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "paused",
+          "title": "paused",
+          "definitionRevision": 1,
+          "priority": 90,
+          "phase": "paused",
+          "group": "paused",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "done",
+          "title": "done",
+          "definitionRevision": 1,
+          "priority": 1,
+          "phase": "completed",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": true,
+          "currentExecution": null,
+          "proposals": []
+        },
+        {
+          "id": "cancelled",
+          "title": "cancelled",
+          "definitionRevision": 1,
+          "priority": 0,
+          "phase": "cancelled",
+          "group": "history",
+          "issues": [],
+          "completionCurrent": null,
+          "currentExecution": null,
+          "proposals": []
+        }
+      ],
+      "readyIds": ["prerequisite"],
+      "proposals": [
+        {
+          "id": "P1",
+          "task": "ready-query",
+          "baseDefinitionRevision": 1,
+          "status": "pending-review",
+          "summary": "提议把优先级提高到 999，尚未生效"
+        },
+        {
+          "id": "P2",
+          "task": "future-task",
+          "baseDefinitionRevision": null,
+          "status": "approved-awaiting-apply",
+          "summary": "新任务已批准但未应用"
+        }
+      ]
+    }
+  }
+}

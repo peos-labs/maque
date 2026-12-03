@@ -42,7 +42,9 @@ pnpm check
 
 ## 依赖与本地检查
 
-添加或更新依赖使用 pnpm，并同时提交锁文件。当前 TypeScript 选用 6.0.3，符合所选 `typescript-eslint` 的 peer dependency 范围；不因出现更新的主版本而自动升级。
+添加或更新依赖使用 pnpm，并同时提交锁文件。编译和类型检查使用 TypeScript 7.0.2（`typescript-native` 别名，提供 `tsc`）；`typescript` 别名指向 `@typescript/typescript6@6.0.2`，为当前 `typescript-eslint` 提供所需的 6.x 编译器 API。两个入口分别提供 `tsc` 与 `tsc6`，避免同名命令冲突。该配置依据 [TypeScript 官方的并行使用说明](https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/#running-side-by-side-with-typescript-6.0)。
+
+`pnpm exec tsc --version` 应报告 7.0.2；打包消费者检查同样显式使用 `typescript-native` 的编译器。使用 `typescript-native` 作为 7.0 编译器别名，避免与当前 lint 工具可选的 `@typescript/native` 7.1 API peer 同名。工具 API 的兼容依赖不表示构建退回 6.x，也不表示其他依赖自动升级。
 
 安装时检查 Node.js/pnpm 版本，依赖使用准确版本。新增依赖默认要求已发布至少 24 小时；带安装构建脚本的依赖须显式配置允许项。确有需求时可以随相关变更修订配置。
 

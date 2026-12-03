@@ -1,0 +1,37 @@
+{
+  "checkedAt": "2026-12-03T06:44:20.457Z",
+  "runtime": {
+    "node": "v26.14.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "method": "structural-and-provenance-check-only",
+  "semanticModelRerun": false,
+  "independentReview": false,
+  "checks": [
+    "方法记录明确为单 Agent、同上下文自检",
+    "事实、实验输入和未知项具有唯一标识及明确分类",
+    "仓库证据的固定提交、完整文件哈希和摘录相符",
+    "会话方向有原文摘录，注入情景和未知项未冒充仓库观测",
+    "分析、提案和复核的依据引用均存在",
+    "每轮显式保留的未知项均引用未知记录",
+    "任务字段和关系引用齐全",
+    "父子关系没有循环",
+    "前置依赖没有循环",
+    "展开记录指向当轮新增的子任务，复用证据轮不伪造新任务",
+    "每个候选提案都有可追溯复核，未按预设答案给语义打分",
+    "探索安排保持为提案，没有记录实际发送通知"
+  ],
+  "sourceHashes": {
+    "inputs.json": "a7caa3db7e34c96b4bf3cd440d2805bc2bb103064a66323d5f932fb9a2912b21",
+    "analysis.json": "f58d182a4650cf64ba9789bf5daf7baa11fdf481f71fd5ad9de8c28462c78dad",
+    "candidates.json": "6d960396ab419274590a2d6fec98f0fa20f1fac9dd121e3e5f25a27ee888de34",
+    "reviews.json": "962de86f3607e8d7dd024ff45b21b656183a8680daee4bf966fc7ef0b485321f",
+    "verify.ts": "578eba5754ad482e05acf9c96d339478ff81adc3f753479e4881f49bc8f152cd"
+  },
+  "limitations": [
+    "Does not determine semantic correctness or impact completeness.",
+    "Saved outputs were authored and reviewed by the same current assistant, with full case context.",
+    "Re-running this command validates saved records and does not call a model."
+  ]
+}

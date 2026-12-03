@@ -1,0 +1,141 @@
+{
+  "experiment": "Maque task lifecycle — isolated executable model",
+  "startedAt": "2026-12-03T04:44:44.351Z",
+  "finishedAt": "2026-12-03T04:44:48.320Z",
+  "environment": {
+    "node": "v26.14.0",
+    "platform": "linux",
+    "kernel": "6.18.64",
+    "arch": "x64",
+    "logicalCpus": 9
+  },
+  "sourceHashes": {
+    "model.ts": "d7d76a6821283c0dfb3729c14b5c8aff7b2dcd3056625a3b5bf6cc94397b4d2d",
+    "worker.ts": "4759eb5951dc398ca610de85f35e062acdd090ab871c5f2eb2d2ef9fb9c0d204",
+    "run.ts": "593d034ae2f94ade38777393492dbd142343bc7b8348cd05013bc03c2226eb47"
+  },
+  "checks": [
+    {
+      "name": "S1a 未加保护的领取可重复成功（真实双进程对照）",
+      "status": "passed",
+      "evidence": {
+        "rounds": 12,
+        "claimants": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2]
+      }
+    },
+    {
+      "name": "S1b 原子领取使每轮只有一个成功者",
+      "status": "passed",
+      "evidence": {
+        "rounds": 12,
+        "claimants": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+      }
+    },
+    {
+      "name": "S2a SIGKILL 后保留未知结果并撤销旧执行权",
+      "status": "passed",
+      "evidence": {
+        "signal": "SIGKILL",
+        "taskStatus": "blocked",
+        "executionStatus": "unknown"
+      }
+    },
+    {
+      "name": "S2b 存在文件不足以验收，内容不符时拒绝",
+      "status": "passed",
+      "evidence": {
+        "acceptancesAfterInvalidArtifact": 0
+      }
+    },
+    {
+      "name": "S2c 成果产生时的客观条件已变化，拒绝直接沿用",
+      "status": "passed",
+      "evidence": {
+        "acceptances": 0
+      }
+    },
+    {
+      "name": "S2e 恢复期间新增前置工作使原任务定义过期，拒绝旧成果",
+      "status": "passed",
+      "evidence": {
+        "taskStatus": "blocked",
+        "acceptances": 0
+      }
+    },
+    {
+      "name": "S2f 任务定义未变但原前置工作重新打开，恢复验收仍需拒绝",
+      "status": "passed",
+      "evidence": {
+        "definitionUnchanged": true,
+        "acceptances": 0
+      }
+    },
+    {
+      "name": "S2d 接手核实后复用已有成果，无须重复执行",
+      "status": "passed",
+      "evidence": {
+        "executions": 1,
+        "acceptances": 1,
+        "originalExecution": "unknown"
+      }
+    },
+    {
+      "name": "S3a 只检查被修改任务版本，会错误接受过期审核（对照）",
+      "status": "passed",
+      "evidence": {
+        "writers": 2,
+        "missingConcurrencyPrerequisite": true
+      }
+    },
+    {
+      "name": "S3b 审核读集变化使批准失效，整组修改均未生效",
+      "status": "passed",
+      "evidence": {
+        "queryVersion": 1,
+        "newTasks": 0
+      }
+    },
+    {
+      "name": "S3d 审核绑定提案内容，批准后修改提案不能沿用旧批准",
+      "status": "passed",
+      "evidence": {
+        "changeStatus": "stale",
+        "taskDeliverable": "basic-query"
+      }
+    },
+    {
+      "name": "S3c 重新设计并审核后完成拆分，保留下游交付并补充前置任务",
+      "status": "passed",
+      "evidence": {
+        "tasks": ["root", "query", "consumer", "statistics", "concurrency"],
+        "blocked": ["query", "consumer"]
+      }
+    },
+    {
+      "name": "S4a 离线参与者恢复后能补读，失败处理可重试",
+      "status": "passed",
+      "evidence": {
+        "pendingEventsOnReturn": 7,
+        "attempts": ["failed", "succeeded"]
+      }
+    },
+    {
+      "name": "S4b 同一参与者重复处理不重复生效，其他参与者独立确认",
+      "status": "passed",
+      "evidence": {
+        "agentBAttempts": 2,
+        "reviewerAttempts": 1,
+        "businessResult": "query:blocked",
+        "handlingStatus": "succeeded"
+      }
+    }
+  ],
+  "limitations": [
+    "Actors and reviewer are scripted processes/rules, not actual language-model agents.",
+    "Lease expiration uses injected logical time; SIGKILL and independent claim processes are real.",
+    "Crash occurs after a persisted checkpoint, outside the storage lock.",
+    "One local JSON snapshot, trusted temporary directory; no network, OS portability, power-loss durability or production filesystem guarantees tested.",
+    "Review validates only declared fixture rules and recorded read-set versions; it does not establish semantic completeness or prevent goal drift.",
+    "Event effects and deduplication are local to the JSON transaction; external side effects and exactly-once execution are not tested."
+  ]
+}

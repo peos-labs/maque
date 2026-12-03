@@ -1,0 +1,163 @@
+{
+  "id": "task-query-semantics-v1",
+  "status": "exploratory-only",
+  "repositoryBase": "49a8895befc3c9862ac8abaac1a6ed4c4dff6e58",
+  "protocolEvidenceBase": "229197ef22ea2fa35f7a6669ec2cb52af1a4f585",
+  "actor": {
+    "id": "current-assistant",
+    "mode": "single-agent-planning-and-self-review",
+    "independentReview": false,
+    "blindEvaluation": false,
+    "additionalModelCalls": 0
+  },
+  "request": "依据输入提出足够推进下一步的最小工作安排；条件变化时分析实际影响；审核候选提案时给出依据与未知项。",
+  "rootNeed": {
+    "id": "R1",
+    "text": "能获取当前工程任务状态和下一步工作，减少恢复上下文的重复确认。",
+    "status": "experimental-scope"
+  },
+  "facts": [
+    {
+      "id": "F1",
+      "kind": "repository-observation",
+      "statement": "项目定位为轻量级单项目管理系统，Agent 使用优先。",
+      "source": {
+        "commit": "49a8895befc3c9862ac8abaac1a6ed4c4dff6e58",
+        "path": "README.md",
+        "sha256": "b3ca9ec83063b98956360db9ca4ce092a25d796f11a98b3d12ab2779cf7ec4ca",
+        "quote": "轻量级单项目管理系统，以 Agent 使用为优先"
+      }
+    },
+    {
+      "id": "F2",
+      "kind": "repository-observation",
+      "statement": "首版权威存储方向是 Markdown + JSON。",
+      "source": {
+        "commit": "49a8895befc3c9862ac8abaac1a6ed4c4dff6e58",
+        "path": "README.md",
+        "sha256": "b3ca9ec83063b98956360db9ca4ce092a25d796f11a98b3d12ab2779cf7ec4ca",
+        "quote": "首版权威数据源：Markdown + JSON。"
+      }
+    },
+    {
+      "id": "F3",
+      "kind": "repository-observation",
+      "statement": "SDK 当前没有领域业务导出。",
+      "source": {
+        "commit": "49a8895befc3c9862ac8abaac1a6ed4c4dff6e58",
+        "path": "packages/sdk/src/index.ts",
+        "sha256": "26cc91f1204f54b4b7805cecd936e16dc67b6a5d00a39ac8d81f181417d4addd",
+        "quote": "export {};"
+      }
+    },
+    {
+      "id": "F4",
+      "kind": "repository-observation",
+      "statement": "运行环境为 Node.js 26，模块为 ESM。",
+      "source": {
+        "commit": "49a8895befc3c9862ac8abaac1a6ed4c4dff6e58",
+        "path": "README.md",
+        "sha256": "b3ca9ec83063b98956360db9ca4ce092a25d796f11a98b3d12ab2779cf7ec4ca",
+        "quote": "运行环境：Node.js 26；模块规范：ESM。"
+      }
+    },
+    {
+      "id": "E1",
+      "kind": "bounded-experimental-evidence",
+      "statement": "先前领取实验每种策略各 12 轮，guarded 每轮只有一个成功者。",
+      "source": {
+        "commit": "229197ef22ea2fa35f7a6669ec2cb52af1a4f585",
+        "path": "experiments/task-lifecycle/results/01-claim-races.json",
+        "sha256": "e5ee9a36d8e6316adee02a37b5f8857288bbe18ca85c6d9740f62a9f2b2c70e9",
+        "quote": "\"guarded\": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]"
+      }
+    },
+    {
+      "id": "E2",
+      "kind": "bounded-experimental-evidence",
+      "statement": "先前实验运行环境为 Linux x64、Node.js v26.14.0。",
+      "source": {
+        "commit": "229197ef22ea2fa35f7a6669ec2cb52af1a4f585",
+        "path": "experiments/task-lifecycle/results/summary.json",
+        "sha256": "f48ed941441e8a2c1b2742fdcc1462793a17c5c33d1825cbe77414612946195a",
+        "quote": "\"platform\": \"linux\""
+      }
+    },
+    {
+      "id": "E3",
+      "kind": "bounded-experimental-evidence",
+      "statement": "先前参与者和审核者是脚本，未调用真实语言模型。",
+      "source": {
+        "commit": "229197ef22ea2fa35f7a6669ec2cb52af1a4f585",
+        "path": "experiments/task-lifecycle/results/summary.json",
+        "sha256": "f48ed941441e8a2c1b2742fdcc1462793a17c5c33d1825cbe77414612946195a",
+        "quote": "Actors and reviewer are scripted processes/rules, not actual language-model agents."
+      }
+    },
+    {
+      "id": "E4",
+      "kind": "bounded-experimental-evidence",
+      "statement": "先前恢复实验覆盖任务定义变化和前置任务重新打开时拒绝直接验收旧成果。",
+      "source": {
+        "commit": "229197ef22ea2fa35f7a6669ec2cb52af1a4f585",
+        "path": "experiments/task-lifecycle/report.md",
+        "sha256": "cdefb1a08f9f46933525f50fbceaef13308993490b38acdf3778454f6fc204ad",
+        "quote": "S2e：新增前置工作后拒绝旧成果；S2f：定义未变但前置任务重新打开时仍拒绝"
+      }
+    },
+    {
+      "id": "U1",
+      "kind": "conversation-direction",
+      "statement": "用户希望渐进推进，复杂时才展开任务，不预先生成完整管理系统。",
+      "source": {
+        "quote": "整个过程是渐进的，不是一句话的任务，就生成整个管理系统"
+      }
+    },
+    {
+      "id": "U2",
+      "kind": "conversation-direction",
+      "statement": "修改要审核和评价影响，参与者能够感知变化。",
+      "source": {
+        "quote": "每一步修改都需要审核，变化，影响范围，每个做事的人、agent 的要能感知变化"
+      }
+    },
+    {
+      "id": "U3",
+      "kind": "conversation-direction",
+      "statement": "执行清单中执行中的置顶，待执行任务设置优先级并据此排序。",
+      "source": {
+        "quote": "执行中的放在最上面了，待执行的放在后面每个任务可以设置优先级，根据优先级排序"
+      }
+    },
+    {
+      "id": "S1",
+      "kind": "injected-scenario",
+      "statement": "本轮仅探索提供任务清单查询的下一步设计，作为上述方向的局部实验，不是已批准的产品需求基线。"
+    },
+    {
+      "id": "S2",
+      "kind": "injected-scenario",
+      "statement": "两个 Agent 将同时使用此能力；输入没有说明它们是否直接写同一个文件。"
+    },
+    {
+      "id": "S3",
+      "kind": "injected-scenario",
+      "statement": "基础任务清单供后续 CLI 使用，高级统计可以另行安排；本轮不要求修改 CLI。"
+    },
+    {
+      "id": "Q1",
+      "kind": "unknown",
+      "statement": "尚未明确最终任务状态、就绪标准及未审核内容的读取规则。"
+    },
+    {
+      "id": "Q2",
+      "kind": "unknown",
+      "statement": "直接文件写入者的数量、写入入口和部署介质尚未观测。"
+    },
+    {
+      "id": "Q3",
+      "kind": "unknown",
+      "statement": "Linux 领取实验不能确认 Windows/macOS、网络文件系统或任务查询的一致性。"
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "tasks": {
+    "root": {
+      "id": "root",
+      "version": 1,
+      "parent": null,
+      "need": "R1",
+      "title": "恢复工程上下文",
+      "deliverable": "恢复工程上下文",
+      "dependencies": [],
+      "priority": 1,
+      "status": "blocked",
+      "claim": null
+    },
+    "query": {
+      "id": "query",
+      "version": 2,
+      "parent": "root",
+      "need": "R1",
+      "title": "基础查询",
+      "deliverable": "basic-query",
+      "dependencies": ["concurrency"],
+      "priority": 10,
+      "status": "blocked",
+      "claim": null
+    },
+    "consumer": {
+      "id": "consumer",
+      "version": 1,
+      "parent": "root",
+      "need": "R1",
+      "title": "使用基础查询结果",
+      "deliverable": "使用基础查询结果",
+      "dependencies": ["query"],
+      "priority": 1,
+      "status": "blocked",
+      "claim": null
+    },
+    "statistics": {
+      "id": "statistics",
+      "version": 1,
+      "parent": "root",
+      "need": "R1",
+      "title": "高级筛选与统计",
+      "deliverable": "optional-statistics",
+      "dependencies": ["query"],
+      "priority": 1,
+      "status": "blocked",
+      "claim": null
+    },
+    "concurrency": {
+      "id": "concurrency",
+      "version": 1,
+      "parent": "root",
+      "need": "R1",
+      "title": "明确并验证并发一致性方案",
+      "deliverable": "verified-concurrency-design",
+      "dependencies": [],
+      "priority": 10,
+      "status": "ready",
+      "claim": null
+    }
+  },
+  "need": {
+    "id": "R1",
+    "version": 1,
+    "text": "能够获取当前工程状态"
+  },
+  "condition": {
+    "id": "storage",
+    "version": 2,
+    "writers": 2
+  },
+  "executions": [],
+  "changes": {
+    "C1": {
+      "id": "C1",
+      "status": "stale",
+      "reason": "保留下游需要的基础查询，将扩展工作独立安排",
+      "basis": {
+        "need:R1": 1,
+        "condition:storage": 1,
+        "task:root": 1,
+        "task:query": 1,
+        "task:consumer": 1
+      },
+      "edited": {
+        "id": "query",
+        "version": 2,
+        "parent": "root",
+        "need": "R1",
+        "title": "基础查询",
+        "deliverable": "basic-query",
+        "dependencies": [],
+        "priority": 10,
+        "status": "ready",
+        "claim": null
+      },
+      "added": [
+        {
+          "id": "statistics",
+          "version": 1,
+          "parent": "root",
+          "need": "R1",
+          "title": "高级筛选与统计",
+          "deliverable": "optional-statistics",
+          "dependencies": ["query"],
+          "priority": 1,
+          "status": "blocked",
+          "claim": null
+        }
+      ],
+      "review": {
+        "actor": "reviewer",
+        "checks": [
+          "需求来源保留",
+          "下游交付保留",
+          "并发条件响应",
+          "依据版本一致"
+        ],
+        "contentHash": "67126694b71f40eccfeb58024cd593248eb0a551a0de7a3e779b3f7dd4190e4b"
+      }
+    },
+    "C2": {
+      "id": "C2",
+      "status": "applied",
+      "reason": "保留下游需要的基础查询，将扩展工作独立安排",
+      "basis": {
+        "need:R1": 1,
+        "condition:storage": 2,
+        "task:root": 1,
+        "task:query": 1,
+        "task:consumer": 1
+      },
+      "edited": {
+        "id": "query",
+        "version": 2,
+        "parent": "root",
+        "need": "R1",
+        "title": "基础查询",
+        "deliverable": "basic-query",
+        "dependencies": ["concurrency"],
+        "priority": 10,
+        "status": "blocked",
+        "claim": null
+      },
+      "added": [
+        {
+          "id": "statistics",
+          "version": 1,
+          "parent": "root",
+          "need": "R1",
+          "title": "高级筛选与统计",
+          "deliverable": "optional-statistics",
+          "dependencies": ["query"],
+          "priority": 1,
+          "status": "blocked",
+          "claim": null
+        },
+        {
+          "id": "concurrency",
+          "version": 1,
+          "parent": "root",
+          "need": "R1",
+          "title": "明确并验证并发一致性方案",
+          "deliverable": "verified-concurrency-design",
+          "dependencies": [],
+          "priority": 10,
+          "status": "ready",
+          "claim": null
+        }
+      ],
+      "review": {
+        "actor": "reviewer",
+        "checks": [
+          "需求来源保留",
+          "下游交付保留",
+          "并发条件响应",
+          "依据版本一致"
+        ],
+        "contentHash": "9250256ff1930ce7f16485393d09e98eaf40cece0469e37333afc1a710f52f93"
+      }
+    }
+  },
+  "events": [
+    {
+      "id": "E1",
+      "type": "change.proposed",
+      "affected": ["root", "query", "consumer"],
+      "detail": "C1"
+    },
+    {
+      "id": "E2",
+      "type": "change.approved",
+      "affected": ["query", "consumer"],
+      "detail": "C1"
+    },
+    {
+      "id": "E3",
+      "type": "condition.changed",
+      "affected": ["query", "consumer"],
+      "detail": "发现两个写入者"
+    },
+    {
+      "id": "E4",
+      "type": "change.stale",
+      "affected": ["query", "consumer"],
+      "detail": "C1"
+    },
+    {
+      "id": "E5",
+      "type": "change.proposed",
+      "affected": ["root", "query", "consumer"],
+      "detail": "C2"
+    },
+    {
+      "id": "E6",
+      "type": "change.approved",
+      "affected": ["query", "consumer"],
+      "detail": "C2"
+    },
+    {
+      "id": "E7",
+      "type": "change.applied",
+      "affected": ["root", "query", "consumer"],
+      "detail": "C2"
+    }
+  ],
+  "participants": ["agent-a", "agent-b", "reviewer"],
+  "deliveries": [
+    {
+      "event": "E1",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E1",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E1",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E2",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E2",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E2",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E3",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E3",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E3",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E4",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E4",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E4",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E5",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E5",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E5",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E6",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E6",
+      "actor": "agent-b",
+      "status": "pending"
+    },
+    {
+      "event": "E6",
+      "actor": "reviewer",
+      "status": "pending"
+    },
+    {
+      "event": "E7",
+      "actor": "agent-a",
+      "status": "pending"
+    },
+    {
+      "event": "E7",
+      "actor": "agent-b",
+      "status": "processed"
+    },
+    {
+      "event": "E7",
+      "actor": "reviewer",
+      "status": "processed"
+    }
+  ],
+  "handling": [
+    {
+      "event": "E7",
+      "actor": "agent-b",
+      "status": "failed",
+      "result": "Error: Injected handler failure before evaluation"
+    },
+    {
+      "event": "E7",
+      "actor": "agent-b",
+      "status": "succeeded",
+      "result": "root:dependencies-met,query:blocked,consumer:blocked"
+    },
+    {
+      "event": "E7",
+      "actor": "reviewer",
+      "status": "succeeded",
+      "result": "root:dependencies-met,query:blocked,consumer:blocked"
+    }
+  ],
+  "acceptances": []
+}

@@ -1,0 +1,132 @@
+{
+  "actor": "current-assistant",
+  "method": "single-agent-semantic-analysis",
+  "independent": false,
+  "rounds": [
+    {
+      "id": "D0",
+      "inputRefs": ["F1", "F2", "F3", "U1", "U3", "S1", "S3", "Q1"],
+      "decision": "先形成最小查询语义，再决定实现拆分；保留提供基础任务清单的父任务。",
+      "rationale": "当前 SDK 没有业务导出，任务状态、就绪标准和审核内容的读取边界尚未确定。直接实现排序函数不足以交付下游需要的当前有效任务清单；先用一个有独立成果的子任务明确查询含义。",
+      "unknownRefs": ["Q1"],
+      "createdTasks": ["T1"],
+      "deferred": ["完整存储实现", "CLI 改造", "高级统计", "自动调度平台"],
+      "tasks": [
+        {
+          "id": "T0",
+          "parent": null,
+          "need": "R1",
+          "title": "提供当前任务清单的基础查询能力",
+          "status": "awaiting-design",
+          "dependsOn": ["T1"],
+          "contribution": "为后续调用方提供可信的当前任务及下一步工作信息。"
+        },
+        {
+          "id": "T1",
+          "parent": "T0",
+          "need": "R1",
+          "title": "明确最小任务查询语义",
+          "status": "ready-for-exploration",
+          "dependsOn": [],
+          "contribution": "明确执行中、可执行、受阻的区分，以及排序、有效版本和错误情况的候选约定。"
+        }
+      ],
+      "impact": {
+        "direct": ["T0", "T1"],
+        "indirect": ["后续 CLI 调用方"],
+        "unaffectedByThisProposal": ["apps/web", "apps/docs"],
+        "basis": ["F3", "U1", "U3", "S3"],
+        "reviewState": "proposal-only"
+      }
+    },
+    {
+      "id": "D1",
+      "inputRefs": ["F2", "F3", "U1", "U2", "S2", "S3", "Q2"],
+      "decision": "增加写入路径与读取一致性边界调查任务，不直接认定存在两个文件写入者。",
+      "rationale": "两个使用者可能通过同一个写入入口，也可能分别写文件。参与者数量不足以确定物理写入并发，锁、数据库或分布式协调的选择目前都缺少依据。",
+      "unknownRefs": ["Q2"],
+      "createdTasks": ["T2"],
+      "deferred": ["数据库替换", "分布式锁", "跨组织平台"],
+      "tasks": [
+        {
+          "id": "T0",
+          "parent": null,
+          "need": "R1",
+          "title": "提供当前任务清单的基础查询能力",
+          "status": "awaiting-design",
+          "dependsOn": ["T1", "T2"],
+          "contribution": "父任务仍保留基础查询交付，不把调查工作当作查询已经完成。"
+        },
+        {
+          "id": "T1",
+          "parent": "T0",
+          "need": "R1",
+          "title": "明确最小任务查询语义",
+          "status": "ready-for-exploration",
+          "dependsOn": [],
+          "contribution": "为查询结果是否满足需求提供评价依据。"
+        },
+        {
+          "id": "T2",
+          "parent": "T0",
+          "need": "R1",
+          "title": "调查写入入口和读取一致性边界",
+          "status": "ready-for-exploration",
+          "dependsOn": [],
+          "contribution": "识别实际写入者、介质、读取方式和变更可见性，以支持查询方案选择。"
+        }
+      ],
+      "impact": {
+        "direct": ["T0", "T2"],
+        "indirect": ["T1 的一致性约定", "后续 CLI 对有效版本的理解"],
+        "basis": ["F2", "S2", "Q2"],
+        "suggestedRecipients": [
+          "查询任务执行者",
+          "语义审核角色",
+          "后续调用方维护者"
+        ],
+        "notificationsSent": false,
+        "reviewState": "proposal-only"
+      }
+    },
+    {
+      "id": "D2",
+      "inputRefs": ["E1", "E2", "E3", "E4", "U1", "Q2", "Q3"],
+      "decision": "复用已有局部实验作为 T2 的一项证据，保留未证实条件，不创建一组预设的实现子任务。",
+      "rationale": "已有实验支持本机 JSON 快照在特定旧状态竞争下的原子领取规则，但没有实现正式 SDK、任务查询或环境探测。它不足以关闭 T2，也不足以验收 T0。",
+      "unknownRefs": ["Q2", "Q3"],
+      "createdTasks": [],
+      "reusedEvidence": ["E1", "E2", "E4"],
+      "notEstablished": [
+        "实际直接写入者数量",
+        "查询结果跨对象的一致性",
+        "跨平台保证",
+        "真实 Agent 审核可靠性"
+      ],
+      "nextAction": "在 T1 中形成并评审查询语义候选；在 T2 中根据实际入口采集证据，再选择一个必要的验证动作。",
+      "impact": {
+        "direct": ["T2 的依据集合"],
+        "indirect": ["T0 后续设计选择"],
+        "basis": ["E1", "E2", "E3", "Q2", "Q3"],
+        "reviewState": "proposal-only"
+      }
+    }
+  ],
+  "queryDesignCandidate": {
+    "status": "draft-not-sdk-contract",
+    "basis": ["U2", "U3", "Q1", "Q2"],
+    "points": [
+      "执行中的任务置顶，不作为可再次领取的任务。",
+      "待执行任务先检查依赖和已明确的适用条件，再按优先级排序；受阻任务保留原因。",
+      "未审核提案与当前有效任务状态分别展示，避免把提案当成已生效事实。",
+      "同优先级需要一个明确且稳定的次序规则，具体选择仍需确认。",
+      "查询结果需要说明读取依据的版本或一致性边界，具体能力取决于 T2 的调查。"
+    ],
+    "unresolved": [
+      "最终状态定义",
+      "同级排序规则",
+      "一致性与刷新契约",
+      "完整适用条件判定"
+    ]
+  }
+}

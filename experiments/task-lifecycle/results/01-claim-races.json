@@ -1,0 +1,8 @@
+{
+  "participants": 2,
+  "roundsPerMode": 12,
+  "outcomes": {
+    "naive": [2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2, 2],
+    "guarded": [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  }
+}

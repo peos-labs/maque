@@ -1,0 +1,29 @@
+{
+  "name": "@peos-labs/maque",
+  "version": "0.0.0",
+  "description": "Maque 命令行应用",
+  "private": true,
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "bin": {
+    "maque": "./dist/index.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/peos-labs/maque.git",
+    "directory": "apps/cli"
+  },
+  "dependencies": {
+    "@peos-labs/maque-sdk": "workspace:*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}

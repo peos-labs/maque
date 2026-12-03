@@ -1,0 +1,30 @@
+{
+  "name": "maque-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.28.4",
+  "engines": {
+    "node": ">=26 <27",
+    "pnpm": "11.28.4"
+  },
+  "scripts": {
+    "build": "pnpm -r --if-present run build",
+    "clean": "node scripts/clean.ts",
+    "typecheck": "pnpm --filter @peos-labs/maque-sdk build && pnpm -r --if-present run typecheck && tsc -p tsconfig.json",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "pnpm build && node --test tests/*.test.ts",
+    "verify:packages": "pnpm build && node scripts/verify-packages.ts",
+    "check": "pnpm format:check && pnpm lint && pnpm typecheck && pnpm test && pnpm verify:packages"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.6.11",
+    "eslint": "10.16.0",
+    "prettier": "3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0"
+  }
+}

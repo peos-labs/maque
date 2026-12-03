@@ -1,0 +1,7 @@
+node_modules/
+dist/
+coverage/
+.artifacts/
+pnpm-lock.yaml
+docs/records/2026-12-02-requirements-pause.md
+docs/ideas/bootstrapping.md

@@ -15,15 +15,31 @@
 
 ## 目录
 
-| 目录 | 职责 |
-| --- | --- |
-| [apps/cli](apps/cli/) | CLI 及 Web 服务启动入口 |
-| [apps/web](apps/web/) | 人工查看与管理界面 |
-| [apps/docs](apps/docs/) | 面向使用者的文档站点 |
-| [packages/sdk](packages/sdk/) | 核心管理能力及编程接口 |
-| [docs](docs/) | 项目工程文档 |
-| [specifications](specifications/) | 数据格式及接口规范 |
-| [scripts](scripts/) | 工程辅助脚本 |
-| [tests](tests/) | 跨模块集成测试 |
+| 目录                              | 职责                    |
+| --------------------------------- | ----------------------- |
+| [apps/cli](apps/cli/)             | CLI 及 Web 服务启动入口 |
+| [apps/web](apps/web/)             | 人工查看与管理界面      |
+| [apps/docs](apps/docs/)           | 面向使用者的文档站点    |
+| [packages/sdk](packages/sdk/)     | 核心管理能力及编程接口  |
+| [docs](docs/)                     | 项目工程文档            |
+| [specifications](specifications/) | 数据格式及接口规范      |
+| [scripts](scripts/)               | 工程辅助脚本            |
+| [tests](tests/)                   | 跨模块集成测试          |
 
-当前处于目标与需求讨论阶段。目录仅用于明确职责，不代表功能已实现。后续遵循共识驱动、最小落盘与 Design First 的开发方式。
+## 当前进展
+
+已建立开发基础设施：四个 workspace 的包元信息、SDK/CLI 构建、严格类型检查、格式与 lint、CLI 测试，以及独立安装的打包验证。检查通过本地命令运行，不配置 CI 工作流。
+
+SDK 目前是空导出，CLI 仅支持帮助和软件版本；Web 与文档站仍为占位。尚未实现工程管理功能，也未发布 npm 包。领域模型、数据格式和业务接口继续按 Design First 方式单独推进。
+
+## 开始开发
+
+使用 `.node-version` 指定的 Node.js 26 和 `package.json` 指定的 pnpm：
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm --filter @peos-labs/maque exec node dist/index.js --help
+```
+
+详见[开发说明](docs/development.md)和[本轮建设记录](docs/records/2026-12-03-infrastructure.md)。

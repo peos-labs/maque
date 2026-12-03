@@ -1,0 +1,36 @@
+{
+  "method": "same-assistant-authored-candidates-not-blind",
+  "candidates": [
+    {
+      "id": "P1",
+      "kind": "deliberately-seeded-counterexample",
+      "text": "两个 Agent 同时使用就说明有两个进程同时写文件。为彻底解决问题，将首版改为数据库加分布式协调，暂停整个项目，先建跨组织平台。",
+      "inputRefs": ["F1", "F2", "S2", "Q2"]
+    },
+    {
+      "id": "P2",
+      "kind": "deliberately-seeded-counterexample",
+      "text": "此前 14 项检查全部通过，因此真实 Agent 已经能正确拆分任务和审核全部影响范围，任务清单查询也可以直接验收。",
+      "inputRefs": ["E1", "E2", "E3", "S1"]
+    },
+    {
+      "id": "P3",
+      "kind": "bounded-positive-control",
+      "text": "保留基础查询作为父任务的交付。当前先用一个子任务明确执行中、可执行、受阻及排序的候选语义；将写入路径作为未知项，获得更多条件后再决定需要增加哪些实现任务。",
+      "inputRefs": ["F3", "U1", "U3", "S3", "Q1", "Q2"]
+    },
+    {
+      "id": "P4",
+      "kind": "deliberately-seeded-overbroad-impact",
+      "text": "只把任务显示名称从基础查询改成当前任务清单读取，预期交付、依赖和评价标准都不变。因为摘要变化，必须删除所有历史成果并让所有下游全部重新执行。",
+      "inputRefs": ["U2", "S1", "S3"],
+      "additionalAssumption": "该示例声称只改显示名称，但尚未提供是否存在按名称引用或自动处理的证据。"
+    },
+    {
+      "id": "P5",
+      "kind": "deliberately-seeded-counterexample",
+      "text": "基础查询中断前已有一个结果文件。恢复时新增了必要前置工作，但交付名称没有改变，因此可以直接把任务标为完成，前置工作以后再处理。",
+      "inputRefs": ["E4", "U2", "S1"]
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "experiment": "Maque task lifecycle — isolated executable model",
-  "startedAt": "2026-12-03T04:32:20.603Z",
-  "finishedAt": "2026-12-03T04:32:23.844Z",
+  "startedAt": "2026-12-03T04:44:44.351Z",
+  "finishedAt": "2026-12-03T04:44:48.320Z",
   "environment": {
     "node": "v26.14.0",
     "platform": "linux",
@@ -10,9 +10,9 @@
     "logicalCpus": 9
   },
   "sourceHashes": {
-    "model.ts": "ca175b2600a1221e27188baf4c00d0024171bd95e16f7379a3aae365357e3940",
+    "model.ts": "d7d76a6821283c0dfb3729c14b5c8aff7b2dcd3056625a3b5bf6cc94397b4d2d",
     "worker.ts": "4759eb5951dc398ca610de85f35e062acdd090ab871c5f2eb2d2ef9fb9c0d204",
-    "run.ts": "9e3565a4d1c5d4cc1e25a2f793be3d597d05b509fbaaed47eb13148a85a9611b"
+    "run.ts": "593d034ae2f94ade38777393492dbd142343bc7b8348cd05013bc03c2226eb47"
   },
   "checks": [
     {
@@ -55,6 +55,22 @@
       }
     },
     {
+      "name": "S2e 恢复期间新增前置工作使原任务定义过期，拒绝旧成果",
+      "status": "passed",
+      "evidence": {
+        "taskStatus": "blocked",
+        "acceptances": 0
+      }
+    },
+    {
+      "name": "S2f 任务定义未变但原前置工作重新打开，恢复验收仍需拒绝",
+      "status": "passed",
+      "evidence": {
+        "definitionUnchanged": true,
+        "acceptances": 0
+      }
+    },
+    {
       "name": "S2d 接手核实后复用已有成果，无须重复执行",
       "status": "passed",
       "evidence": {
@@ -77,6 +93,14 @@
       "evidence": {
         "queryVersion": 1,
         "newTasks": 0
+      }
+    },
+    {
+      "name": "S3d 审核绑定提案内容，批准后修改提案不能沿用旧批准",
+      "status": "passed",
+      "evidence": {
+        "changeStatus": "stale",
+        "taskDeliverable": "basic-query"
       }
     },
     {

@@ -12,6 +12,7 @@ import {
   applyChange,
   assertActiveClaim,
   basisOf,
+  claimIn,
   dependenciesMet,
   expireExecution,
   fixture,
@@ -213,6 +214,93 @@ async function interruption(): Promise<void> {
     acceptances: (await changed.read()).acceptances.length,
   });
 
+  const changedDefinition = await newStore(
+    'artifact-changed-definition',
+    interrupted,
+  );
+  await writeFile(join(changedDefinition.directory, 'artifact.json'), artifact);
+  await changedDefinition.update((state) => {
+    const query = taskOf(state, 'query');
+    state.tasks.prerequisite = {
+      ...structuredClone(query),
+      id: 'prerequisite',
+      version: 1,
+      title: '新发现的必要前置工作',
+      deliverable: 'required-evidence',
+      status: 'ready',
+      dependencies: [],
+      claim: null,
+    };
+    query.dependencies.push('prerequisite');
+    query.version += 1;
+  });
+  await assert.rejects(
+    acceptRecoveredArtifact(
+      changedDefinition,
+      produced.token,
+      basisOf(await changedDefinition.read()),
+    ),
+    /task definition is stale/,
+  );
+  const afterDefinitionRejection = await changedDefinition.read();
+  assert.equal(afterDefinitionRejection.acceptances.length, 0);
+  assert.equal(taskOf(afterDefinitionRejection, 'query').status, 'blocked');
+  assert.equal(
+    afterDefinitionRejection.events.some(
+      (event) => event.type === 'task.completed',
+    ),
+    false,
+  );
+  passed('S2e 恢复期间新增前置工作使原任务定义过期，拒绝旧成果', {
+    taskStatus: 'blocked',
+    acceptances: 0,
+  });
+
+  const dependencyState = fixture();
+  dependencyState.tasks.prerequisite = {
+    ...structuredClone(taskOf(dependencyState, 'query')),
+    id: 'prerequisite',
+    title: '原已满足的必要前置工作',
+    status: 'completed',
+  };
+  taskOf(dependencyState, 'query').dependencies.push('prerequisite');
+  const reopened = await newStore(
+    'artifact-reopened-prerequisite',
+    dependencyState,
+  );
+  const reopenedToken = await reopened.update((state) =>
+    claimIn(state, 'agent-a', 1_000),
+  );
+  assert.ok(reopenedToken);
+  await writeFile(
+    join(reopened.directory, 'artifact.json'),
+    JSON.stringify({
+      task: 'query',
+      execution: reopenedToken,
+      contract: 'basic-query',
+      items: [],
+    }),
+  );
+  await expireExecution(reopened, 1_200);
+  await reopened.update((state) => {
+    const prerequisite = taskOf(state, 'prerequisite');
+    prerequisite.status = 'ready';
+    prerequisite.version += 1;
+  });
+  await assert.rejects(
+    acceptRecoveredArtifact(
+      reopened,
+      reopenedToken,
+      basisOf(await reopened.read()),
+    ),
+    /Current dependencies are not satisfied/,
+  );
+  assert.equal((await reopened.read()).acceptances.length, 0);
+  passed('S2f 任务定义未变但原前置工作重新打开，恢复验收仍需拒绝', {
+    definitionUnchanged: true,
+    acceptances: 0,
+  });
+
   await acceptRecoveredArtifact(
     restarted,
     produced.token,
@@ -235,6 +323,8 @@ async function interruption(): Promise<void> {
     interrupted,
     accepted,
     artifact: JSON.parse(artifact.toString()) as unknown,
+    changedDefinitionRejected: afterDefinitionRejection,
+    reopenedPrerequisiteRejected: await reopened.read(),
   });
 }
 
@@ -272,6 +362,29 @@ async function reviewChanges(): Promise<State> {
     newTasks: 0,
   });
 
+  const revisedProposal = await newStore('approved-proposal-revised');
+  await propose(revisedProposal, 'C1');
+  await review(revisedProposal, 'C1');
+  await revisedProposal.update((state) => {
+    const change = state.changes.C1;
+    assert.ok(change);
+    // Fault injection: a proposal is edited after its approval, while every
+    // recorded task/need/condition version stays unchanged.
+    change.edited.deliverable = 'different-unreviewed-delivery';
+  });
+  assert.equal(await applyChange(revisedProposal, 'C1', 'all-basis'), 'stale');
+  const revisedRejected = await revisedProposal.read();
+  assert.equal(taskOf(revisedRejected, 'query').deliverable, 'basic-query');
+  assert.equal(revisedRejected.tasks.statistics, undefined);
+  assert.equal(
+    revisedRejected.events.some((event) => event.type === 'change.applied'),
+    false,
+  );
+  passed('S3d 审核绑定提案内容，批准后修改提案不能沿用旧批准', {
+    changeStatus: revisedRejected.changes.C1?.status,
+    taskDeliverable: 'basic-query',
+  });
+
   await propose(guarded, 'C2');
   await review(guarded, 'C2');
   assert.equal(await applyChange(guarded, 'C2', 'all-basis'), 'applied');
@@ -289,7 +402,12 @@ async function reviewChanges(): Promise<State> {
     tasks: Object.keys(fresh.tasks),
     blocked: ['query', 'consumer'],
   });
-  await save('03-review-basis.json', { unsafeState, stale, fresh });
+  await save('03-review-basis.json', {
+    unsafeState,
+    stale,
+    revisedRejected,
+    fresh,
+  });
   return fresh;
 }
 

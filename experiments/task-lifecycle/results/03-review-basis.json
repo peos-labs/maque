@@ -106,7 +106,8 @@
             "下游交付保留",
             "并发条件响应",
             "依据版本一致"
-          ]
+          ],
+          "contentHash": "67126694b71f40eccfeb58024cd593248eb0a551a0de7a3e779b3f7dd4190e4b"
         }
       }
     },
@@ -297,7 +298,8 @@
             "下游交付保留",
             "并发条件响应",
             "依据版本一致"
-          ]
+          ],
+          "contentHash": "67126694b71f40eccfeb58024cd593248eb0a551a0de7a3e779b3f7dd4190e4b"
         }
       }
     },
@@ -386,6 +388,177 @@
       },
       {
         "event": "E4",
+        "actor": "reviewer",
+        "status": "pending"
+      }
+    ],
+    "handling": [],
+    "acceptances": []
+  },
+  "revisedRejected": {
+    "tasks": {
+      "root": {
+        "id": "root",
+        "version": 1,
+        "parent": null,
+        "need": "R1",
+        "title": "恢复工程上下文",
+        "deliverable": "恢复工程上下文",
+        "dependencies": [],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      },
+      "query": {
+        "id": "query",
+        "version": 1,
+        "parent": "root",
+        "need": "R1",
+        "title": "基础查询及扩展能力",
+        "deliverable": "basic-query",
+        "dependencies": [],
+        "priority": 10,
+        "status": "ready",
+        "claim": null
+      },
+      "consumer": {
+        "id": "consumer",
+        "version": 1,
+        "parent": "root",
+        "need": "R1",
+        "title": "使用基础查询结果",
+        "deliverable": "使用基础查询结果",
+        "dependencies": ["query"],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      }
+    },
+    "need": {
+      "id": "R1",
+      "version": 1,
+      "text": "能够获取当前工程状态"
+    },
+    "condition": {
+      "id": "storage",
+      "version": 1,
+      "writers": 1
+    },
+    "executions": [],
+    "changes": {
+      "C1": {
+        "id": "C1",
+        "status": "stale",
+        "reason": "保留下游需要的基础查询，将扩展工作独立安排",
+        "basis": {
+          "need:R1": 1,
+          "condition:storage": 1,
+          "task:root": 1,
+          "task:query": 1,
+          "task:consumer": 1
+        },
+        "edited": {
+          "id": "query",
+          "version": 2,
+          "parent": "root",
+          "need": "R1",
+          "title": "基础查询",
+          "deliverable": "different-unreviewed-delivery",
+          "dependencies": [],
+          "priority": 10,
+          "status": "ready",
+          "claim": null
+        },
+        "added": [
+          {
+            "id": "statistics",
+            "version": 1,
+            "parent": "root",
+            "need": "R1",
+            "title": "高级筛选与统计",
+            "deliverable": "optional-statistics",
+            "dependencies": ["query"],
+            "priority": 1,
+            "status": "blocked",
+            "claim": null
+          }
+        ],
+        "review": {
+          "actor": "reviewer",
+          "checks": [
+            "需求来源保留",
+            "下游交付保留",
+            "并发条件响应",
+            "依据版本一致"
+          ],
+          "contentHash": "67126694b71f40eccfeb58024cd593248eb0a551a0de7a3e779b3f7dd4190e4b"
+        }
+      }
+    },
+    "events": [
+      {
+        "id": "E1",
+        "type": "change.proposed",
+        "affected": ["root", "query", "consumer"],
+        "detail": "C1"
+      },
+      {
+        "id": "E2",
+        "type": "change.approved",
+        "affected": ["query", "consumer"],
+        "detail": "C1"
+      },
+      {
+        "id": "E3",
+        "type": "change.stale",
+        "affected": ["query", "consumer"],
+        "detail": "C1:提案内容已变更"
+      }
+    ],
+    "participants": ["agent-a", "agent-b", "reviewer"],
+    "deliveries": [
+      {
+        "event": "E1",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "reviewer",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "reviewer",
+        "status": "pending"
+      },
+      {
+        "event": "E3",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E3",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E3",
         "actor": "reviewer",
         "status": "pending"
       }
@@ -512,7 +685,8 @@
             "下游交付保留",
             "并发条件响应",
             "依据版本一致"
-          ]
+          ],
+          "contentHash": "67126694b71f40eccfeb58024cd593248eb0a551a0de7a3e779b3f7dd4190e4b"
         }
       },
       "C2": {
@@ -571,7 +745,8 @@
             "下游交付保留",
             "并发条件响应",
             "依据版本一致"
-          ]
+          ],
+          "contentHash": "9250256ff1930ce7f16485393d09e98eaf40cece0469e37333afc1a710f52f93"
         }
       }
     },

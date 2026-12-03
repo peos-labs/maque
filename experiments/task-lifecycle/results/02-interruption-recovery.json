@@ -26,7 +26,7 @@
         "status": "running",
         "claim": {
           "actor": "agent-a",
-          "token": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
+          "token": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
           "until": 1100
         }
       },
@@ -55,14 +55,15 @@
     },
     "executions": [
       {
-        "id": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
+        "id": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
         "task": "query",
         "actor": "agent-a",
         "status": "running",
         "input": {
           "needVersion": 1,
           "conditionVersion": 1,
-          "deliverable": "basic-query"
+          "deliverable": "basic-query",
+          "taskDefinitionHash": "25103d48d9a153d514381bb7395f84b3b7b1a7a120057625bb47b67b5610ab06"
         }
       }
     ],
@@ -147,14 +148,15 @@
     },
     "executions": [
       {
-        "id": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
+        "id": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
         "task": "query",
         "actor": "agent-a",
         "status": "unknown",
         "input": {
           "needVersion": 1,
           "conditionVersion": 1,
-          "deliverable": "basic-query"
+          "deliverable": "basic-query",
+          "taskDefinitionHash": "25103d48d9a153d514381bb7395f84b3b7b1a7a120057625bb47b67b5610ab06"
         }
       }
     ],
@@ -260,14 +262,15 @@
     },
     "executions": [
       {
-        "id": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
+        "id": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
         "task": "query",
         "actor": "agent-a",
         "status": "unknown",
         "input": {
           "needVersion": 1,
           "conditionVersion": 1,
-          "deliverable": "basic-query"
+          "deliverable": "basic-query",
+          "taskDefinitionHash": "25103d48d9a153d514381bb7395f84b3b7b1a7a120057625bb47b67b5610ab06"
         }
       }
     ],
@@ -344,8 +347,8 @@
     "acceptances": [
       {
         "task": "query",
-        "execution": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
-        "artifactHash": "c86dde83f2527c2e0e204b652ac619a884f9879c4de5fcb053a49083bb14a1b2",
+        "execution": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
+        "artifactHash": "3e8d715ccd36947ed09658317c4d4ad9f2d47df45d0615f65f7912421b26e65a",
         "basis": {
           "need:R1": 1,
           "condition:storage": 1,
@@ -359,8 +362,260 @@
   },
   "artifact": {
     "task": "query",
-    "execution": "9685fc52-3edf-460e-9f16-9a04dd7329e0",
+    "execution": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
     "contract": "basic-query",
     "items": []
+  },
+  "changedDefinitionRejected": {
+    "tasks": {
+      "root": {
+        "id": "root",
+        "version": 1,
+        "parent": null,
+        "need": "R1",
+        "title": "恢复工程上下文",
+        "deliverable": "恢复工程上下文",
+        "dependencies": [],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      },
+      "query": {
+        "id": "query",
+        "version": 4,
+        "parent": "root",
+        "need": "R1",
+        "title": "基础查询及扩展能力",
+        "deliverable": "basic-query",
+        "dependencies": ["prerequisite"],
+        "priority": 10,
+        "status": "blocked",
+        "claim": null
+      },
+      "consumer": {
+        "id": "consumer",
+        "version": 1,
+        "parent": "root",
+        "need": "R1",
+        "title": "使用基础查询结果",
+        "deliverable": "使用基础查询结果",
+        "dependencies": ["query"],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      },
+      "prerequisite": {
+        "id": "prerequisite",
+        "version": 1,
+        "parent": "root",
+        "need": "R1",
+        "title": "新发现的必要前置工作",
+        "deliverable": "required-evidence",
+        "dependencies": [],
+        "priority": 10,
+        "status": "ready",
+        "claim": null
+      }
+    },
+    "need": {
+      "id": "R1",
+      "version": 1,
+      "text": "能够获取当前工程状态"
+    },
+    "condition": {
+      "id": "storage",
+      "version": 1,
+      "writers": 1
+    },
+    "executions": [
+      {
+        "id": "c99f5ea8-5f60-4599-b719-afb96dccf14d",
+        "task": "query",
+        "actor": "agent-a",
+        "status": "unknown",
+        "input": {
+          "needVersion": 1,
+          "conditionVersion": 1,
+          "deliverable": "basic-query",
+          "taskDefinitionHash": "25103d48d9a153d514381bb7395f84b3b7b1a7a120057625bb47b67b5610ab06"
+        }
+      }
+    ],
+    "changes": {},
+    "events": [
+      {
+        "id": "E1",
+        "type": "task.claimed",
+        "affected": ["query"],
+        "detail": "agent-a"
+      },
+      {
+        "id": "E2",
+        "type": "execution.interrupted",
+        "affected": ["query", "consumer"],
+        "detail": "结果未知，先核实已有成果"
+      }
+    ],
+    "participants": ["agent-a", "agent-b", "reviewer"],
+    "deliveries": [
+      {
+        "event": "E1",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "reviewer",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "reviewer",
+        "status": "pending"
+      }
+    ],
+    "handling": [],
+    "acceptances": []
+  },
+  "reopenedPrerequisiteRejected": {
+    "tasks": {
+      "root": {
+        "id": "root",
+        "version": 1,
+        "parent": null,
+        "need": "R1",
+        "title": "恢复工程上下文",
+        "deliverable": "恢复工程上下文",
+        "dependencies": [],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      },
+      "query": {
+        "id": "query",
+        "version": 3,
+        "parent": "root",
+        "need": "R1",
+        "title": "基础查询及扩展能力",
+        "deliverable": "basic-query",
+        "dependencies": ["prerequisite"],
+        "priority": 10,
+        "status": "blocked",
+        "claim": null
+      },
+      "consumer": {
+        "id": "consumer",
+        "version": 1,
+        "parent": "root",
+        "need": "R1",
+        "title": "使用基础查询结果",
+        "deliverable": "使用基础查询结果",
+        "dependencies": ["query"],
+        "priority": 1,
+        "status": "blocked",
+        "claim": null
+      },
+      "prerequisite": {
+        "id": "prerequisite",
+        "version": 2,
+        "parent": "root",
+        "need": "R1",
+        "title": "原已满足的必要前置工作",
+        "deliverable": "basic-query",
+        "dependencies": [],
+        "priority": 10,
+        "status": "ready",
+        "claim": null
+      }
+    },
+    "need": {
+      "id": "R1",
+      "version": 1,
+      "text": "能够获取当前工程状态"
+    },
+    "condition": {
+      "id": "storage",
+      "version": 1,
+      "writers": 1
+    },
+    "executions": [
+      {
+        "id": "70b22fc6-d1b7-434e-a44b-ce169027cb4d",
+        "task": "query",
+        "actor": "agent-a",
+        "status": "unknown",
+        "input": {
+          "needVersion": 1,
+          "conditionVersion": 1,
+          "deliverable": "basic-query",
+          "taskDefinitionHash": "d5b7c3443c75752cf5544b0f1f4ee414c7ce27d1c18ca0e3bb06d6a221221ddc"
+        }
+      }
+    ],
+    "changes": {},
+    "events": [
+      {
+        "id": "E1",
+        "type": "task.claimed",
+        "affected": ["query"],
+        "detail": "agent-a"
+      },
+      {
+        "id": "E2",
+        "type": "execution.interrupted",
+        "affected": ["query", "consumer"],
+        "detail": "结果未知，先核实已有成果"
+      }
+    ],
+    "participants": ["agent-a", "agent-b", "reviewer"],
+    "deliveries": [
+      {
+        "event": "E1",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E1",
+        "actor": "reviewer",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-a",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "agent-b",
+        "status": "pending"
+      },
+      {
+        "event": "E2",
+        "actor": "reviewer",
+        "status": "pending"
+      }
+    ],
+    "handling": [],
+    "acceptances": []
   }
 }

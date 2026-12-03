@@ -23,7 +23,12 @@ interface Execution {
   task: string;
   actor: string;
   status: 'running' | 'unknown';
-  input: { needVersion: number; conditionVersion: number; deliverable: string };
+  input: {
+    needVersion: number;
+    conditionVersion: number;
+    deliverable: string;
+    taskDefinitionHash: string;
+  };
 }
 
 interface Change {
@@ -33,7 +38,7 @@ interface Change {
   basis: Record<string, number>;
   edited: Task;
   added: Task[];
-  review: { actor: string; checks: string[] } | null;
+  review: { actor: string; checks: string[]; contentHash: string } | null;
 }
 
 interface Event {
@@ -122,6 +127,33 @@ export function taskOf(state: State, id: string): Task {
   const task = state.tasks[id];
   assert.ok(task, `Missing task: ${id}`);
   return task;
+}
+
+function digest(value: unknown): string {
+  return createHash('sha256').update(JSON.stringify(value)).digest('hex');
+}
+
+// Lifecycle changes (claim, status and version) do not change the work definition.
+// Definition changes conservatively require re-evaluation of existing artifacts.
+function taskDefinitionHash(task: Task): string {
+  return digest({
+    id: task.id,
+    parent: task.parent,
+    need: task.need,
+    title: task.title,
+    deliverable: task.deliverable,
+    dependencies: task.dependencies,
+  });
+}
+
+function changeContentHash(change: Change): string {
+  return digest({
+    id: change.id,
+    reason: change.reason,
+    basis: change.basis,
+    edited: change.edited,
+    added: change.added,
+  });
 }
 
 // One JSON snapshot makes each experimental transition (including its events)
@@ -214,6 +246,7 @@ export function claimIn(
       needVersion: state.need.version,
       conditionVersion: state.condition.version,
       deliverable: task.deliverable,
+      taskDefinitionHash: taskDefinitionHash(task),
     },
   });
   emit(state, 'task.claimed', [task.id], actor);
@@ -299,6 +332,7 @@ export async function review(store: Store, id: string): Promise<void> {
     change.review = {
       actor: 'reviewer',
       checks: ['需求来源保留', '下游交付保留', '并发条件响应', '依据版本一致'],
+      contentHash: changeContentHash(change),
     };
     change.status = 'approved';
     emit(state, 'change.approved', ['query', 'consumer'], id);
@@ -326,6 +360,16 @@ export async function applyChange(
     const change = state.changes[id];
     assert.ok(change?.review);
     assert.equal(change.status, 'approved');
+    if (change.review.contentHash !== changeContentHash(change)) {
+      change.status = 'stale';
+      emit(
+        state,
+        'change.stale',
+        ['query', 'consumer'],
+        `${id}:提案内容已变更`,
+      );
+      return 'stale';
+    }
     const current = basisOf(state);
     const keys =
       guard === 'task-only' ? ['task:query'] : Object.keys(change.basis);
@@ -403,6 +447,15 @@ export async function acceptRecoveredArtifact(
     const task = taskOf(state, 'query');
     assert.equal(task.status, 'blocked');
     assert.equal(execution.input.deliverable, task.deliverable);
+    assert.equal(
+      execution.input.taskDefinitionHash,
+      taskDefinitionHash(task),
+      'Execution task definition is stale',
+    );
+    assert.ok(
+      dependenciesMet(state, task),
+      'Current dependencies are not satisfied',
+    );
     task.status = 'completed';
     task.version += 1;
     state.acceptances.push({

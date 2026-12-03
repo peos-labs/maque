@@ -1,0 +1,87 @@
+{
+  "checkedAt": "2026-12-03T08:18:32.761Z",
+  "runtime": {
+    "node": "v26.14.0",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "policy": "task-query-experiment-v1",
+  "checks": [
+    {
+      "name": "Q01 只按优先级会误把受阻任务放在执行中之前（对照）",
+      "status": "passed"
+    },
+    {
+      "name": "Q02 执行中置顶，可执行任务再按优先级排列",
+      "status": "passed"
+    },
+    {
+      "name": "Q03 高优先级不绕过前置工作，父子关系不自动充当前置依赖",
+      "status": "passed"
+    },
+    {
+      "name": "Q04 未生效提案单独展示，不改优先级或创建有效任务",
+      "status": "passed"
+    },
+    {
+      "name": "Q05 未知条件和已知不满足分别说明，均不进入可执行清单",
+      "status": "passed"
+    },
+    {
+      "name": "Q06 条件版本变化需要重新评价，执行中的事实保留",
+      "status": "passed"
+    },
+    {
+      "name": "Q07 已完成前置的验收不对应当前定义时，不释放下游",
+      "status": "passed"
+    },
+    {
+      "name": "Q08 已完成链条中的依据变化会传递到下游，保留历史状态",
+      "status": "passed"
+    },
+    {
+      "name": "Q09 前置完成与重新打开都由新快照重新计算，无须改写下游状态",
+      "status": "passed"
+    },
+    {
+      "name": "Q10 需求版本变化使旧依据待复核，历史完成不自动重写",
+      "status": "passed"
+    },
+    {
+      "name": "Q11 执行结果未知不自动重做，定义改变的执行提示复核",
+      "status": "passed"
+    },
+    {
+      "name": "Q12 暂停、取消和完成不因依赖满足自动变成待执行",
+      "status": "passed"
+    },
+    {
+      "name": "Q13 缺失引用和关系循环阻止相关任务，不遮蔽其他可执行工作",
+      "status": "passed"
+    },
+    {
+      "name": "Q14 同优先级顺序稳定，输入排列与对象冻结不改变结果",
+      "status": "passed"
+    },
+    {
+      "name": "Q15 重复标识、无效版本和不可排序优先级明确拒绝",
+      "status": "passed"
+    },
+    {
+      "name": "Q16 下游固定的前置定义版本改变后必须重新评价",
+      "status": "passed"
+    }
+  ],
+  "sourceHashes": {
+    "query.ts": "fac9c4b9321ede3d1592b3a94b284cd52e968d4e3a493f3a83b67c2c6c9bcaf6",
+    "run.ts": "19ad803d10425a12ed03422ab7094e24018a4378200c5cfefe8b950904788a7d"
+  },
+  "limitations": [
+    "Candidate read projection only; no SDK export, writes, claims or task execution.",
+    "Caller must provide an effective, coherent snapshot; filesystem and transaction guarantees are not verified here.",
+    "Readiness covers declared needs, conditions and task dependencies only; no semantic completeness, authorization or resource reservation guarantee.",
+    "Running execution remains visible despite issues; returned rows do not automatically stop or preempt work.",
+    "Completed-history validity uses a conservative current-reference policy, not a universal historical artifact compatibility decision.",
+    "No multi-agent semantic evaluation or large-scale performance benchmark."
+  ]
+}

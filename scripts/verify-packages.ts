@@ -121,7 +121,7 @@ try {
     [
       'exec',
       'node',
-      join(root, 'node_modules/typescript/bin/tsc'),
+      join(root, 'node_modules/typescript-native/bin/tsc'),
       '--noEmit',
       '--strict',
       '--module',
